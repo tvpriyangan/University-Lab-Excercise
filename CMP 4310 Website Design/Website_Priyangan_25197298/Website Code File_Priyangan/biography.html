@@ -27,26 +27,20 @@
         </div>
 
         <nav>
-
             <ul>
-
-                <li>
-                    <a href="biography.html">Biography</a>
+                <li><a href="biography.html">Biography <span class="check">&#10003;</span></a>
                 </li>
-
                 <li>
-                    <a href="deepmind.html">DeepMind</a>
+                    <a href="deepmind.html">DeepMind <span class="check">&#10003;</span></a>
                 </li>
-
                 <li>
-                    <a href="awards.html">Awards & Achievements</a>
+                    <a href="awards.html">Awards & Achievements <span class="check">&#10003;</span></a>
                 </li>
-
             </ul>
-
         </nav>
 
         <label for="menuToggle" class="hamburger" title="Open menu">
+            &#9776;
         </label>
 
     </header>
@@ -55,6 +49,9 @@
     <div class="mobile-menu">
         <label for="menuToggle" class="close-btn" title="Close menu">&#10005;</label>
         <div class="mobile-menu-inner">
+            <button class="previous" onclick="moveBooks(-1)">
+                &#8592;
+            </button>
             <ul class="mobile-nav-list">
                 <li><a href="biography.html"><span class="arrow">&#8594;</span> Biography</a></li>
                 <li><a href="deepmind.html"><span class="arrow">&#8594;</span> DeepMind</a></li>
@@ -62,7 +59,11 @@
                 <li><a href="references.html"><span class="arrow">&#8594;</span> References</a></li>
                 <li><a href="contacts.html"><span class="arrow">&#8594;</span> Contact Us</a></li>
             </ul>
+            <button class="next" onclick="moveBooks(1)">
+                &#8594;
+            </button>
         </div>
+        
     </div>
 
     <main>
@@ -111,38 +112,25 @@
 
         <div class="books">
 
-
-            <button class="previous">
-
+            <button class="previous" onclick="moveBooks(-1)">
                 &#8592;
-
             </button>
 
             <div class="book-list">
 
                 <img src="images/Book1.jpg" alt="Book 1">
-
                 <img src="images/Book2.jpg" alt="Book 2">
-
                 <img src="images/Book3.jpg" alt="Book 3">
-
                 <img src="images/Book4.jpg" alt="Book 4">
-
                 <img src="images/Book5.jpg" alt="Book 5">
-
                 <img src="images/Book6.jpg" alt="Book 6">
-
                 <img src="images/Book7.jpg" alt="Book 7">
-
                 <img src="images/Book8.jpg" alt="Book 8">
 
             </div>
 
-
-            <button class="next">
-
+            <button class="next" onclick="moveBooks(1)">
                 &#8594;
-
             </button>
 
         </div>
@@ -190,6 +178,22 @@
 
     </footer>
 
+    <script>
+
+        function moveBooks(direction) {
+
+            const bookList = document.querySelector(".book-list");
+
+            const scrollAmount = 250;
+
+            bookList.scrollBy({
+                left: direction * scrollAmount,
+                behavior: "smooth"
+            });
+
+        }
+
+    </script>
 
 </body>
 

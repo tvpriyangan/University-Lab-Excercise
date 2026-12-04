@@ -78,23 +78,17 @@ nav ul li a:hover {
   color: #17186f;
 }
 
-nav ul li a::after {
-  content: "\2713";
+.check {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: #030c2d;
+  background: #00bfff;
   color: white;
-  font-size: 12px;
+  font-size: 11px;
 }
-
-nav ul li a:hover::after {
-  background: #17186f;
-}
-
 main {
   width: 100%;
   margin-top: 75px;
